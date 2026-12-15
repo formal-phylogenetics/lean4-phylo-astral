@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read # Read access to repository contents
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Mathlib's compiled files take most of the runner's disk; remove preinstalled toolchains
+      # that the build does not use.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: "--wfail"
+      # `lake build` builds only the modules of the required libraries that this repository imports;
+      # the audit reads all of them.
+      - name: Build the libraries that the audit reads
+        run: lake build Phylogenetics PhyloSpeciesTree
+      # The audit sees a module's proofs only through its own `import all` line.
+      - name: Check that the audit imports every module of the libraries
+        run: python3 scripts/gen_audit.py --check
+      - name: Audit the axioms
+        run: lake env lean scripts/Audit.lean
+      - name: Check the Markdown tables
+        run: python3 scripts/check_md_tables.py README.md PhyloAstral/README.md PhyloAstral/External/SayyariMirarab2016/README.md CHANGELOG.md

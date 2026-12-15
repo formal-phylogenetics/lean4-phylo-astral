@@ -1,0 +1,32 @@
+name = "PhyloAstral"
+version = "0.1.0"
+keywords = ["math", "phylogenetics"]
+description = "What only the formalizations of the papers on ASTRAL and the methods built on it share: the placement of a taxon, the dominance of a tree's quartets, the dynamic program over rooted nodes of ASTRAL-Pro 2, and the local posterior probability of a branch"
+defaultTargets = ["PhyloAstral"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+# The root of the collection: the shared library of phylogenetics.
+[[require]]
+name = "Phylogenetics"
+git = "https://github.com/formal-phylogenetics/lean4-phylogenetics"
+rev = "20f36114cc17a2e4a40c12185693c7ceef19c1ce"
+
+# The hub above this one: what the papers on species tree estimation share.
+[[require]]
+name = "PhyloSpeciesTree"
+git = "https://github.com/formal-phylogenetics/lean4-phylo-species-tree"
+rev = "6be69a39744ff9ba30fc134e18789378dd3ad454"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+# Every module of this repository is under PhyloAstral/ (lean4-phylogenetics, docs/CONVENTIONS.md).
+[[lean_lib]]
+name = "PhyloAstral"
+globs = ["PhyloAstral.*"]
