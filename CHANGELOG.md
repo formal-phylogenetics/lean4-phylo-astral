@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1
+
+`PhyloAstral.Tripartition` (`PhyloAstral.NodeDP`), a tripartition of the species as the triple of its
+parts, which indexes the tables of `Place`, is public, so that the repositories that use the dynamic
+program over rooted nodes (lean4-wastral, lean4-astral-pro2) can name it. No other declaration or
+statement changed.
+
+Requires lean4-phylogenetics 0.9.0 (`20f36114cc17a2e4a40c12185693c7ceef19c1ce`), lean4-phylo-species-tree
+(`6be69a39744ff9ba30fc134e18789378dd3ad454`) and Mathlib `v4.37.0-rc1`.
+
 ## 0.1.0
 
 What the papers on ASTRAL and the methods built on it share, from their repositories, each module

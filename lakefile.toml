@@ -1,5 +1,5 @@
 name = "PhyloAstral"
-version = "0.1.0"
+version = "0.1.1"
 keywords = ["math", "phylogenetics"]
 description = "What only the formalizations of the papers on ASTRAL and the methods built on it share: the placement of a taxon, the dominance of a tree's quartets, the dynamic program over rooted nodes of ASTRAL-Pro 2, and the local posterior probability of a branch"
 defaultTargets = ["PhyloAstral"]

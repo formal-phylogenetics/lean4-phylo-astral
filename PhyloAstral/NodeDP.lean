@@ -20,6 +20,8 @@ correctness, here for any quartet weights `w : QuartetTree X → ℝ`.
 * `rootedNodes`, `IsNodeTree`, `nodeSplits`, `nodeValue`, `nodeOptimalSplits`, `nodeTrace`: the
   nodes of a rooted tree, the binary trees with nodes in a set `𝒩`, and the recursion over the
   allowed nodes with its backtracking (`OptimalTreeDP`);
+* `Tripartition`: a tripartition of the species, as the triple of its parts, which indexes the
+  tables of `Place`;
 * `placementNodes`, `placeBest`: the nodes of the placements of a species, and the output of
   `Place`, the dynamic program over them;
 * `finalNodes`, `finalTree`, `NodesIn`: the final dynamic program over the nodes of the greedy
@@ -467,8 +469,10 @@ theorem nodeTrace_spec_of_ne_bot (w : QuartetTree X → ℝ) (𝒩 : Finset (Fin
 
 /-! ### The tables of tripartitions of Algorithm S1 -/
 
-/-- A tripartition `A|B|C` of species, as the triple of its parts. -/
-private abbrev Tripartition (X : Type*) := Finset X × Finset X × Finset X
+/-- A tripartition `A | B | C` of the species, as the triple `(A, B, C)` of its parts. The tables of
+`Place` are indexed by tripartitions, and a rooted node `(C, A)` stands for the tripartition
+`(A, C \ A, Cᶜ)`. -/
+abbrev Tripartition (X : Type*) := Finset X × Finset X × Finset X
 
 /-- A lookup table from tripartitions to reals: `W t = none` when `W[t]` has not been assigned. -/
 private abbrev Table (X : Type*) := Tripartition X → Option ℝ
